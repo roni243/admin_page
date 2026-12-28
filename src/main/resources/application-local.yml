@@ -1,0 +1,92 @@
+spring:
+  # ===================================================================
+  # 1. 데이터소스(DB) 설정
+  # ===================================================================
+  datasource:
+    # 1-1. H2 설정 url: jdbc:h2:mem:solidtask -> 'solidtask'라는 이름의 메모리 기반 DB를 사용합니다.
+    url: jdbc:h2:mem:db
+    username: sa # H2 DB 기본 사용자 이름
+    password: # 비밀번호는 없음
+    driver-class-name: org.h2.Driver # H2 드라이버 지정
+    hikari:
+      data-source-properties:
+        MODE: MySQL
+        DATABASE_TO_UPPER: false
+
+    #    # 1-2. MySQL 설정 (local 환경에서 사용하지 않으므로 주석 처리)
+    #    mysql:
+    #      jdbc-url: jdbc:mysql://localhost:3306/admin?serverTimezone=Asia/Seoul&createDatabaseIfNotExist=true
+    #      username: root
+    #      password: asd1234
+    #      driver-class-name: com.mysql.cj.jdbc.Driver
+
+  # ===================================================================
+  # 2. H2 데이터베이스 콘솔 설정
+  # ===================================================================
+  h2:
+    console:
+      enabled: true # H2 콘솔 기능 활성화
+      path: /h2-console # <http://localhost:8080/h2-console>
+
+  # ===================================================================
+  # 3. JPA 및 Hibernate 설정
+  # ===================================================================
+  jpa:
+    # 3-1. 공통 JPA 설정
+    open-in-view: false # OSIV 비활성화 (권장)
+
+    # 3-2. H2 전용 JPA 속성 (H2JpaConfig에서 사용)
+    h2-props:
+      properties:
+        hibernate:
+          ddl-auto: create-drop
+          format_sql: true
+          dialect: org.hibernate.dialect.H2Dialect
+      show-sql: true
+
+    #    # 3-3. MySQL 전용 JPA 속성 (MySqlJpaConfig에서 사용하지 않으므로 주석 처리)
+    #    mysql-props:
+    #      hibernate:
+    #      properties:
+    #        hibernate:
+    #          # (중요) 운영 환경에서는 'validate' 또는 'none' 사용
+    #          ddl-auto: create-drop
+    #          default_batch_fetch_size: 100
+    #          format_sql: true # SQL 포맷팅
+    #          dialect: org.hibernate.dialect.MySQLDialect
+    #      show-sql: true # SQL 로그 출력 (개발용)
+
+
+# 애플리케이션 관련 전역 설정
+app:
+  base-url: http://localhost:8080
+
+# 이미지 저장 시 파일 저장 위치
+upload:
+  root-dir: ./uploads/
+  chat-dir: chat-images/
+  chat-file-dir: chat-file/
+  profile-dir: profile/
+
+jwt:
+  secret: "b2F0aHNlY3JleWtleW9hdGhzZWNyZXlrZXlvYXRoc2VjcmV5a2V5"
+  expiration-in-ms: 3600000 # 1??
+
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.orm.jdbc.bind: trace
+    com.example.admin_page: debug # com.example.admin_page 패키지 로그 레벨 DEBUG로 설정
+
+kakao:
+  rest-api-key: ${KAKAO_REST_API_KEY}
+  js-key: ${KAKAO_JS_KEY}
+
+huggingface:
+  api:
+    key: ${HUGGINGFACE_API_KEY:FAKE_HUGGINGFACE_KEY}
+    url: "https://router.huggingface.co/hf-inference/models/eenzeenee/t5-base-korean-summarization"
+
+
+
